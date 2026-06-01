@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia UBS – O que levar na sua consulta</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #2d8a4e;
+    --verde-claro: #4caf72;
+    --verde-bg: #eaf7ef;
+    --azul: #1a6fa8;
+    --azul-claro: #e8f4fd;
+    --laranja: #e07b2a;
+    --laranja-claro: #fff3e5;
+    --roxo: #6b4fa8;
+    --roxo-claro: #f3eeff;
+    --vermelho: #c0392b;
+    --vermelho-claro: #fdecea;
+    --cinza: #f5f6fa;
+    --texto: #1e2a20;
+    --texto-leve: #4a5c50;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #f9fbf9;
+    color: var(--texto);
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #1d6b3e 0%, #2d8a4e 50%, #3aa860 100%);
+    color: white;
+    padding: 28px 24px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 150px; height: 150px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .header-icon { font-size: 52px; margin-bottom: 8px; }
+  header h1 {
+    font-family: 'Lora', serif;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  header p {
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    opacity: 0.9;
+    font-weight: 600;
+  }
+
+  /* NAV */
+  nav {
+    background: white;
+    border-bottom: 3px solid var(--verde-bg);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+  .nav-scroll {
+    display: flex;
+    overflow-x: auto;
+    gap: 4px;
+    padding: 10px 16px;
+    scrollbar-width: none;
+  }
+  .nav-scroll::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    flex-shrink: 0;
+    background: var(--cinza);
+    border: none;
+    border-radius: 24px;
+    padding: 10px 18px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--texto-leve);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover, .nav-btn.ativo {
+    background: var(--verde);
+    color: white;
+  }
+
+  /* BUSCA */
+  .busca-area {
+    background: white;
+    padding: 20px 20px 10px;
+    border-bottom: 2px solid var(--verde-bg);
+  }
+  .busca-area label {
+    display: block;
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    color: var(--verde);
+  }
+  .busca-area input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #cde8d6;
+    border-radius: 16px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .busca-area input:focus { border-color: var(--verde); }
+  .busca-area input::placeholder { color: #aaa; }
+
+  /* MAIN */
+  main { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+
+  /* SECOES */
+  .secao { display: none; }
+  .secao.ativa { display: block; }
+
+  /* CARD SERVIÇO */
+  .servico-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+  }
+  .card {
+    background: white;
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 3px 18px rgba(0,0,0,0.07);
+    border-left: 5px solid var(--verde);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    animation: fadeIn 0.4s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,0.13); }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card-icon { font-size: 36px; margin-bottom: 10px; }
+  .card h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 6px; }
+  .card p { font-size: 0.95rem; color: var(--texto-leve); }
+  .card .tag {
+    display: inline-block;
+    background: var(--verde-bg);
+    color: var(--verde);
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-radius: 20px;
+    padding: 3px 10px;
+    margin-top: 10px;
+  }
+
+  /* DETALHE SERVIÇO */
+  .detalhe {
+    background: white;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.09);
+    animation: fadeIn 0.3s ease;
+  }
+  .detalhe-topo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .detalhe-icone { font-size: 48px; }
+  .detalhe-topo h2 { font-family: 'Lora', serif; font-size: 1.6rem; }
+  .detalhe-topo p { color: var(--texto-leve); font-size: 1rem; }
+
+  .secao-info {
+    background: var(--verde-bg);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .secao-info h4 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--verde);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .secao-info ul { list-style: none; }
+  .secao-info ul li {
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(45,138,78,0.15);
+    font-size: 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .secao-info ul li:last-child { border-bottom: none; }
+  .secao-info ul li::before { content: '✅'; flex-shrink: 0; }
+
+  .alerta {
+    background: var(--laranja-claro);
+    border-left: 4px solid var(--laranja);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    font-size: 1rem;
+    color: #7a4010;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .alerta-icone { font-size: 1.3rem; flex-shrink: 0; }
+
+  .dica {
+    background: var(--azul-claro);
+    border-left: 4px solid var(--azul);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    font-size: 1rem;
+    color: #0d3d6b;
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn-voltar {
+    background: var(--verde);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 13px 24px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+  }
+  .btn-voltar:hover { background: #1d6b3e; }
+
+  /* PÁGINA INICIAL */
+  .hero-banner {
+    background: linear-gradient(135deg, var(--verde-bg), #d5f0e0);
+    border-radius: 22px;
+    padding: 28px 24px;
+    margin-bottom: 28px;
+    text-align: center;
+    border: 2px solid #b8e8c9;
+  }
+  .hero-banner h2 { font-family: 'Lora', serif; font-size: 1.5rem; margin-bottom: 8px; color: var(--verde); }
+  .hero-banner p { color: var(--texto-leve); font-size: 1.05rem; }
+
+  .categorias-titulo {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--texto);
+    margin-bottom: 14px;
+  }
+
+  /* CHECKLIST */
+  .checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: white;
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    border: 2px solid transparent;
+  }
+  .checklist-item.marcado {
+    background: var(--verde-bg);
+    border-color: var(--verde-claro);
+    color: var(--verde);
+    text-decoration: line-through;
+  }
+  .check-box {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    border: 2.5px solid #bbb;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    background: white;
+    transition: all 0.2s;
+  }
+  .checklist-item.marcado .check-box {
+    background: var(--verde);
+    border-color: var(--verde);
+    color: white;
+  }
+  .btn-limpar {
+    background: #eee;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    color: #666;
+    transition: background 0.2s;
+  }
+  .btn-limpar:hover { background: #ddd; }
+
+  /* SEM RESULTADO */
+  .sem-resultado { text-align: center; padding: 40px 20px; color: #aaa; font-size: 1.1rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--verde);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.95rem;
+    opacity: 0.95;
+  }
+
+  /* RESPONSIVO GRANDE */
+  @media(min-width: 600px) {
+    .detalhe { padding: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-icon">🏥</div>
+  <h1>Guia da UBS</h1>
+  <p>Saiba o que levar na sua consulta ou serviço</p>
+</header>
+
+<nav>
+  <div class="nav-scroll">
+    <button class="nav-btn ativo" onclick="mostrarSecao('inicio', this)">🏠 Início</button>
+    <button class="nav-btn" onclick="mostrarSecao('servicos', this)">📋 Serviços</button>
+    <button class="nav-btn" onclick="mostrarSecao('checklist', this)">✅ Lista de Bolso</button>
+    <button class="nav-btn" onclick="mostrarSecao('dicas', this)">💡 Dicas Gerais</button>
+  </div>
+</nav>
+
+<div class="busca-area">
+  <label for="busca">🔍 O que você vai fazer na UBS hoje?</label>
+  <input type="text" id="busca" placeholder="Ex: vacina, consulta, exame de sangue..." oninput="filtrarServicos()">
+</div>
+
+<main>
+
+  <!-- INÍCIO -->
+  <div id="inicio" class="secao ativa">
+    <div class="hero-banner">
+      <h2>👋 Bem-vindo!</h2>
+      <p>Este guia te ajuda a chegar na UBS com tudo certo, sem perder a viagem nem a consulta.</p>
+    </div>
+    <p class="categorias-titulo">🗂️ Escolha o que você vai fazer:</p>
+    <div class="servico-grid" id="grid-inicio"></div>
+  </div>
+
+  <!-- SERVIÇOS (lista completa / busca) -->
+  <div id="servicos" class="secao">
+    <div class="servico-grid" id="grid-servicos"></div>
+    <div class="sem-resultado" id="sem-resultado" style="display:none">
+      😕 Nenhum serviço encontrado. Tente outra palavra.
+    </div>
+  </div>
+
+  <!-- DETALHE -->
+  <div id="detalhe" class="secao">
+    <button class="btn-voltar" onclick="voltarServicos()">← Voltar</button>
+    <div class="detalhe" id="conteudo-detalhe"></div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div id="checklist" class="secao">
+    <div class="hero-banner">
+      <h2>✅ Lista de Bolso</h2>
+      <p>Marque os documentos que você já separou antes de sair de casa!</p>
+    </div>
+    <div id="lista-check"></div>
+    <button class="btn-limpar" onclick="limparCheck()">🔄 Limpar tudo</button>
+  </div>
+
+  <!-- DICAS GERAIS -->
+  <div id="dicas" class="secao">
+    <div class="hero-banner">
+      <h2>💡 Dicas para a visita à UBS</h2>
+      <p>Informações úteis para qualquer atendimento</p>
+    </div>
+    <div class="alerta">
+      <span class="alerta-icone">⏰</span>
+      <span><strong>Chegue cedo!</strong> Muitas UBS distribuem fichas pela manhã. Chegue antes da abertura para garantir sua vaga no mesmo dia.</span>
+    </div>
+    <div class="alerta">
+      <span class="alerta-icone">📱</span>
+      <span><strong>Cartão do SUS:</strong> Leve sempre o Cartão Nacional de Saúde (CNS). Sem ele, o atendimento pode ser mais demorado.</span>
+    </div>
+    <div class="dica">
+      <span>💬</span>
+      <span><strong>Descreva seus sintomas com clareza:</strong> Tente lembrar quando começou, o que melhora e o que piora. Isso ajuda muito o médico.</span>
+    </div>
+    <div class="dica">
+      <span>💊</span>
+      <span><strong>Liste seus remédios:</strong> Se toma algum medicamento, leve a caixa ou anote o nome, dose e horário.</span>
+    </div>
+    <div class="dica">
+      <span>👴</span>
+      <span><strong>Idosos e pessoas com deficiência</strong> têm prioridade no atendimento. Não hesite em informar na recepção.</span>
+    </div>
+    <div class="dica">
+      <span>📞</span>
+      <span><strong>Ligue antes!</strong> Em caso de dúvida, ligue para sua UBS e confirme horários, disponibilidade e o que precisa trazer.</span>
+    </div>
+    <div class="dica">
+      <span>🍎</span>
+      <span><strong>Alimentação:</strong> Para consultas gerais, não precisa estar em jejum. Mas para exames de sangue, confirme sempre com o médico.</span>
+    </div>
+    <div class="dica">
+      <span>📁</span>
+      <span><strong>Guarde seus exames anteriores</strong> numa pasta ou envelope. Histórico ajuda o médico a acompanhar sua saúde ao longo do tempo.</span>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  🏥 Guia da UBS — Feito para facilitar o atendimento de todos
+</footer>
+
+<script>
+const SERVICOS = [
+  {
+    id: 'consulta-medica',
+    icone: '👨‍⚕️',
+    titulo: 'Consulta Médica',
+    descricao: 'Atendimento com clínico geral ou especialista',
+    cor: '#2d8a4e',
+    corBg: '#eaf7ef',
+    tags: ['consulta', 'médico', 'clínico', 'atendimento'],
+    documentos: ['Cartão do SUS (CNS)', 'RG ou CPF', 'Cartão da UBS (se tiver)', 'Exames anteriores relacionados', 'Lista de medicamentos que usa', 'Carteirinha do plano (se tiver)'],
+    alertas: ['Se for a primeira vez, chegue cedo para pegar ficha', 'Leve exames dos últimos 6 meses, se tiver', 'Anote seus sintomas antes para não esquecer na hora'],
+    dicas: ['Não precisa estar em jejum para consulta geral', 'Informe ao médico todos os remédios que toma, incluindo fitoterápicos'],
+    jejum: false,
+    tempoMedio: '1h a 2h de espera'
+  },
+  {
+    id: 'vacina',
+    icone: '💉',
+    titulo: 'Vacina',
+    descricao: 'Vacinação para crianças, adultos e idosos',
+    cor: '#1a6fa8',
+    corBg: '#e8f4fd',
+    tags: ['vacina', 'vacinação', 'imunização', 'dose'],
+    documentos: ['Carteirinha de vacinação', 'RG ou CPF (ou certidão de nascimento para crianças)', 'Cartão do SUS'],
+    alertas: ['Leve a carteirinha de vacina mesmo que esteja desatualizada — a equipe vai verificar o que falta', 'Para crianças, leve o documento do responsável também'],
+    dicas: ['Não precisa de jejum', 'Após a vacina, aguarde 15 a 20 minutos no local por precaução', 'Consulte o calendário de vacinas do Ministério da Saúde para saber quais estão em dia'],
+    jejum: false,
+    tempoMedio: '15 a 40 minutos'
+  },
+  {
+    id: 'exame-sangue',
+    icone: '🩸',
+    titulo: 'Coleta de Sangue (Exame)',
+    descricao: 'Hemograma, glicemia, colesterol e outros',
+    cor: '#c0392b',
+    corBg: '#fdecea',
+    tags: ['exame', 'sangue', 'hemograma', 'laboratório', 'coleta', 'glicemia', 'colesterol'],
+    documentos: ['Pedido médico (requisição) com o carimbo do médico', 'RG ou CPF', 'Cartão do SUS', 'Cartão da UBS (se tiver)'],
+    alertas: ['ATENÇÃO: A maioria dos exames de sangue exige JEJUM de 8 a 12 horas', 'Confirme o tipo de jejum no pedido médico — algumas análises podem ser 4h, outras 12h', 'Beba apenas água durante o jejum'],
+    dicas: ['Chegue cedo — coleta geralmente encerra antes do meio-dia', 'Use roupa de manga que se arremanga fácil', 'Não pratique exercícios pesados antes da coleta'],
+    jejum: true,
+    tempoMedio: '30 min a 1h'
+  },
+  {
+    id: 'pre-natal',
+    icone: '🤰',
+    titulo: 'Pré-Natal',
+    descricao: 'Acompanhamento da gestação',
+    cor: '#e07b2a',
+    corBg: '#fff3e5',
+    tags: ['pré-natal', 'prenatal', 'gestante', 'gravidez', 'grávida'],
+    documentos: ['Cartão do SUS', 'RG ou CPF', 'Cartão da gestante (se já tiver)', 'Exames já realizados', 'Ultrassons anteriores'],
+    alertas: ['O acompanhamento começa idealmente até a 12ª semana de gestação', 'Leve todos os exames que já realizou, mesmo que particulares'],
+    dicas: ['A UBS oferece consultas, exames e vacinas gratuitos durante o pré-natal pelo SUS', 'Informe à equipe se tiver alguma doença crônica (diabetes, hipertensão)', 'Anote suas dúvidas antes da consulta'],
+    jejum: false,
+    tempoMedio: '1h a 2h'
+  },
+  {
+    id: 'renovacao-receita',
+    icone: '📝',
+    titulo: 'Renovação de Receita',
+    descricao: 'Renovar prescrição de medicamentos contínuos',
+    cor: '#6b4fa8',
+    corBg: '#f3eeff',
+    tags: ['receita', 'remédio', 'medicamento', 'prescrição', 'renovar', 'farmácia'],
+    documentos: ['Receita antiga (mesmo vencida)', 'RG ou CPF', 'Cartão do SUS', 'Caixa ou bula do medicamento atual'],
+    alertas: ['Algumas UBS têm dia específico para renovação — ligue antes para confirmar', 'Medicamentos controlados exigem consulta médica obrigatória'],
+    dicas: ['Leve a receita anterior para o médico ver o que estava sendo tomado', 'Informe se o remédio está fazendo efeito e se teve efeitos colaterais'],
+    jejum: false,
+    tempoMedio: '30 min a 1h30'
+  },
+  {
+    id: 'aferição-pressão',
+    icone: '🩺',
+    titulo: 'Aferição de Pressão / Glicemia',
+    descricao: 'Verificação de pressão arterial e glicemia capilar',
+    cor: '#2d8a4e',
+    corBg: '#eaf7ef',
+    tags: ['pressão', 'hipertensão', 'glicemia', 'diabetes', 'aferição', 'verificar'],
+    documentos: ['Cartão do SUS', 'RG ou CPF'],
+    alertas: ['Evite café, cigarro e atividade física 30 minutos antes da aferição de pressão', 'Para glicemia, informe se está em jejum ou não'],
+    dicas: ['Geralmente não precisa de consulta médica para aferição simples', 'Leve o caderninho de controle se já tiver acompanhamento'],
+    jejum: false,
+    tempoMedio: '15 a 30 minutos'
+  },
+  {
+    id: 'curativos',
+    icone: '🩹',
+    titulo: 'Curativos e Enfermagem',
+    descricao: 'Troca de curativo, retirada de pontos, injeção',
+    cor: '#e07b2a',
+    corBg: '#fff3e5',
+    tags: ['curativo', 'ponto', 'enfermagem', 'injeção', 'ferir', 'ferida', 'medicação'],
+    documentos: ['RG ou CPF', 'Cartão do SUS', 'Receita médica (se for tomar injeção)', 'Encaminhamento ou orientação médica anterior'],
+    alertas: ['Para aplicação de injeção, leve a receita ou prescrição médica', 'Informe se tem alergia a medicamentos ou látex'],
+    dicas: ['Descubra o ferimento com cuidado antes de chegar para facilitar o atendimento', 'Observe sinais de infecção: vermelhidão, calor, pus — informe à equipe'],
+    jejum: false,
+    tempoMedio: '15 a 45 minutos'
+  },
+  {
+    id: 'saude-mental',
+    icone: '🧠',
+    titulo: 'Saúde Mental / CAPS',
+    descricao: 'Acompanhamento psicológico ou psiquiátrico',
+    cor: '#6b4fa8',
+    corBg: '#f3eeff',
+    tags: ['psicólogo', 'psiquiatra', 'saúde mental', 'caps', 'ansiedade', 'depressão'],
+    documentos: ['RG ou CPF', 'Cartão do SUS', 'Encaminhamento médico (se tiver)', 'Lista de medicamentos em uso'],
+    alertas: ['O encaminhamento pode ser feito pelo próprio médico da UBS', 'Informe se usa medicamento psiquiátrico atualmente'],
+    dicas: ['Sinta-se à vontade para falar sobre como está se sentindo', 'O sigilo médico garante que suas informações serão mantidas em segredo'],
+    jejum: false,
+    tempoMedio: 'Variável — consulte sua UBS'
+  },
+  {
+    id: 'cadastro',
+    icone: '📋',
+    titulo: 'Cadastro / Primeira Visita',
+    descricao: 'Se é a primeira vez na UBS, faça seu cadastro',
+    cor: '#1a6fa8',
+    corBg: '#e8f4fd',
+    tags: ['cadastro', 'cadastrar', 'primeira vez', 'cartão sus', 'registro'],
+    documentos: ['RG ou documento com foto', 'CPF', 'Comprovante de residência atualizado', 'Certidão de nascimento (para crianças)'],
+    alertas: ['Sem cadastro você pode ser atendido, mas o cadastro garante acompanhamento contínuo', 'O Cartão do SUS é gratuito e emitido na própria UBS'],
+    dicas: ['Leve comprovante de residência do bairro onde está localizada a UBS', 'O agente comunitário de saúde pode ajudar no cadastro se for necessário'],
+    jejum: false,
+    tempoMedio: '20 a 40 minutos'
+  },
+  {
+    id: 'odontologia',
+    icone: '🦷',
+    titulo: 'Dentista (Odontologia)',
+    descricao: 'Consulta, limpeza, extração ou outros tratamentos',
+    cor: '#2d8a4e',
+    corBg: '#eaf7ef',
+    tags: ['dentista', 'dente', 'odontologia', 'extração', 'limpeza', 'canal'],
+    documentos: ['Cartão do SUS', 'RG ou CPF', 'Radiografias anteriores (se tiver)'],
+    alertas: ['Escove os dentes antes de ir à consulta', 'Informe se tem alergia a anestesia ou medicamentos'],
+    dicas: ['Consultas odontológicas geralmente não exigem jejum', 'Após extração, evite alimentos quentes e duros por algumas horas'],
+    jejum: false,
+    tempoMedio: '40 min a 1h30'
+  },
+];
+
+// Checklist padrão
+const CHECKLIST_ITEMS = [
+  'Cartão do SUS (CNS)',
+  'RG ou CPF',
+  'Cartão da UBS',
+  'Carteirinha de vacinação',
+  'Exames anteriores',
+  'Receita / pedido médico',
+  'Lista de medicamentos que usa',
+  'Comprovante de residência',
+  'Carteirinha de plano de saúde',
+  'Anotações de sintomas / dúvidas',
+];
+
+let secaoAnterior = 'inicio';
+let checkState = JSON.parse(localStorage.getItem('ubs-check') || '{}');
+
+function renderGrid(lista, containerId) {
+  const cont = document.getElementById(containerId);
+  cont.innerHTML = '';
+  lista.forEach((s, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.borderLeftColor = s.cor;
+    card.style.animationDelay = (i * 0.05) + 's';
+    card.innerHTML = `
+      <div class="card-icon">${s.icone}</div>
+      <h3>${s.titulo}</h3>
+      <p>${s.descricao}</p>
+      <span class="tag" style="background:${s.corBg};color:${s.cor}">⏱ ${s.tempoMedio}</span>
+    `;
+    card.onclick = () => abrirServico(s.id);
+    cont.appendChild(card);
+  });
+}
+
+function abrirServico(id) {
+  const s = SERVICOS.find(x => x.id === id);
+  if (!s) return;
+
+  const cont = document.getElementById('conteudo-detalhe');
+
+  const alertasHtml = s.alertas.map(a => `
+    <div class="alerta"><span class="alerta-icone">⚠️</span><span>${a}</span></div>
+  `).join('');
+
+  const dicasHtml = s.dicas.map(d => `
+    <div class="dica"><span>💡</span><span>${d}</span></div>
+  `).join('');
+
+  const docHtml = s.documentos.map(d => `<li>${d}</li>`).join('');
+
+  const jejumBadge = s.jejum
+    ? `<div class="alerta"><span class="alerta-icone">🚫🍽️</span><span><strong>JEJUM NECESSÁRIO</strong> — confirme o tempo no seu pedido médico (geralmente 8 a 12 horas)</span></div>`
+    : `<div class="dica"><span>✅</span><span><strong>Não precisa de jejum</strong> para este serviço</span></div>`;
+
+  cont.innerHTML = `
+    <div class="detalhe-topo">
+      <div class="detalhe-icone">${s.icone}</div>
+      <div>
+        <h2>${s.titulo}</h2>
+        <p>${s.descricao} &nbsp;·&nbsp; ⏱ ${s.tempoMedio}</p>
+      </div>
+    </div>
+
+    ${jejumBadge}
+
+    <div class="secao-info">
+      <h4>📂 O que levar</h4>
+      <ul>${docHtml}</ul>
+    </div>
+
+    ${alertasHtml}
+    ${dicasHtml}
+  `;
+
+  secaoAnterior = document.querySelector('.secao.ativa')?.id || 'inicio';
+  mostrarSecaoSemNav('detalhe');
+}
+
+function voltarServicos() {
+  mostrarSecaoSemNav(secaoAnterior);
+  document.querySelector('.nav-btn.ativo')?.classList.remove('ativo');
+  const btns = document.querySelectorAll('.nav-btn');
+  const mapa = { inicio: 0, servicos: 1, checklist: 2, dicas: 3 };
+  const idx = mapa[secaoAnterior] ?? 0;
+  btns[idx]?.classList.add('ativo');
+}
+
+function mostrarSecaoSemNav(id) {
+  document.querySelectorAll('.secao').forEach(s => s.classList.remove('ativa'));
+  document.getElementById(id)?.classList.add('ativa');
+}
+
+function mostrarSecao(id, btn) {
+  mostrarSecaoSemNav(id);
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('ativo'));
+  btn?.classList.add('ativo');
+  document.getElementById('busca').value = '';
+  if (id === 'servicos') renderGrid(SERVICOS, 'grid-servicos');
+}
+
+function filtrarServicos() {
+  const q = document.getElementById('busca').value.toLowerCase().trim();
+  if (!q) {
+    document.getElementById('sem-resultado').style.display = 'none';
+    renderGrid(SERVICOS, 'grid-servicos');
+    if (!document.getElementById('servicos').classList.contains('ativa')) {
+      mostrarSecaoSemNav('servicos');
+      document.querySelectorAll('.nav-btn').forEach((b, i) => b.classList.toggle('ativo', i === 1));
+    }
+    return;
+  }
+  const resultado = SERVICOS.filter(s =>
+    s.titulo.toLowerCase().includes(q) ||
+    s.descricao.toLowerCase().includes(q) ||
+    s.tags.some(t => t.includes(q))
+  );
+  mostrarSecaoSemNav('servicos');
+  document.querySelectorAll('.nav-btn').forEach((b, i) => b.classList.toggle('ativo', i === 1));
+  renderGrid(resultado, 'grid-servicos');
+  document.getElementById('sem-resultado').style.display = resultado.length ? 'none' : 'block';
+}
+
+function renderCheck() {
+  const cont = document.getElementById('lista-check');
+  cont.innerHTML = '';
+  CHECKLIST_ITEMS.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'checklist-item' + (checkState[i] ? ' marcado' : '');
+    div.innerHTML = `<div class="check-box">${checkState[i] ? '✓' : ''}</div><span>${item}</span>`;
+    div.onclick = () => {
+      checkState[i] = !checkState[i];
+      try { localStorage.setItem('ubs-check', JSON.stringify(checkState)); } catch(e) {}
+      renderCheck();
+    };
+    cont.appendChild(div);
+  });
+}
+
+function limparCheck() {
+  checkState = {};
+  try { localStorage.setItem('ubs-check', JSON.stringify(checkState)); } catch(e) {}
+  renderCheck();
+}
+
+// Init
+renderGrid(SERVICOS, 'grid-inicio');
+renderGrid(SERVICOS, 'grid-servicos');
+renderCheck();
+</script>
+</body>
+</html>
